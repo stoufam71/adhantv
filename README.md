@@ -61,12 +61,40 @@ tools/fetch-adhan.sh          # optional: the Makkah adhan (unlicensed, git-igno
 
 In the app, *Tes adzan (1 menit)* fires the adhan one minute later, so you can check the card over another app or over the screensaver.
 
+## Huawei Watch and phone
+
+The same times on the wrist, for Huawei Watch GT and Watch Fit, with two more apps:
+
+- **Watch app** (`watch/`, HarmonyOS lite wearable, JS): the clock, Gregorian and Hijri dates, the next prayer and a countdown; today's six times; *Tema warna* and *Kota* (province, then kabupaten/kota). The watch calculates the times itself, so they are marked *perkiraan*. They stay within 2 minutes of Kemenag for every city.
+- **Phone app** (`phone/` for Android, `ios/` for iPhone): fetches the Kemenag schedule and posts a notification at each prayer and before the prayers you choose, with the TV's settings. Huawei Health forwards these to the watch, which vibrates.
+
+Set it up once:
+
+1. Install the phone app, allow notifications (and location if you want *Deteksi ulang*), and pick your city.
+2. In Huawei Health, open your watch › *Notifications* and turn on **Adzan**.
+3. On the watch, open Adzan › Setelan › Kota and pick the same city.
+
+The watch's *Adzan otomatis* and *Pengingat* rows say *Atur di ponsel*: set them in the phone app.
+
+Build:
+
+```sh
+(cd tools && npm install && npm test)              # watch calculator, Hijri date, city fit
+node tools/cities.mjs                              # regenerate the city list (fetches myQuran, cached in tools/.cache)
+(cd watch && DEVECO_SDK_HOME=/Applications/DevEco-Studio.app/Contents/sdk \
+  /Applications/DevEco-Studio.app/Contents/tools/hvigor/bin/hvigorw assembleHap)
+./gradlew :phone:assembleDebug                     # Android phone app
+open ios/AdzanPhone.xcodeproj                      # iPhone app
+```
+
+Open `watch/` in DevEco Studio 6.1.1 to run it in the lite wearable previewer. Not yet confirmed: installing on a real Watch Fit 5 from an iPhone (Huawei's install route needs an Android phone), and whether HarmonyOS 6.1 accepts a debug-signed lite app.
+
 ## Credits
 
 - Adhan recording: "Athan Makkah" from [abodehq/Athan-MP3](https://github.com/abodehq/Athan-MP3), the Makkah voice in Afnon.
   That repo states no licence, so `tools/fetch-adhan.sh` downloads it and it is git-ignored, as Afnon does; run the script before building.
   Without it the app plays the bundled [*Beautiful adhan.ogg*](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) by Adam-synagda, Wikimedia Commons, **CC0**.
 - Arabic type: [Amiri](https://github.com/aliftype/amiri) by Khaled Hosny, SIL Open Font License 1.1 (`licenses/Amiri-OFL.txt`).
-- Prayer times: Kemenag RI (Bimas Islam) via [myQuran API](https://api.myquran.com). Offline calculation: [adhan-java](https://github.com/batoulapps/adhan-java).
+- Prayer times: Kemenag RI (Bimas Islam) via [myQuran API](https://api.myquran.com). Offline calculation: [adhan-java](https://github.com/batoulapps/adhan-java), [adhan-swift](https://github.com/batoulapps/adhan-swift), and an ES5 port of [adhan-js](https://github.com/batoulapps/adhan-js) on the watch (MIT).
 - IP location: [ipwho.is](https://ipwho.is). The TV's public IP is sent there on first run and on *Deteksi ulang*.
 - Design inspired by [Afnon](https://github.com/egyjs/afnon-android-tv-launcher).
