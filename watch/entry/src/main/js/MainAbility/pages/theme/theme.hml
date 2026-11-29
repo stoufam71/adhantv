@@ -1,0 +1,10 @@
+<div class="root" onswipe="swipe" style="padding-top: {{top}}px;">
+  <text class="title" style="color: {{p.text}};">Tema warna</text>
+  <list class="list" style="width: {{s.row}}px; height: {{s.h - top - 48}}px;">
+    <list-item for="{{palettes}}" class="item" style="width: {{s.row}}px;" onclick="pick({{$item.id}})">
+      <div class="pill" style="width: {{s.row}}px; background-color: {{$item.surface}}; border-width: {{$item.id === p.id ? 3 : 0}}px; border-color: {{$item.accent}};">
+        <text class="pill-text" style="color: {{$item.accent}};">{{$item.name}}</text>
+      </div>
+    </list-item>
+  </list>
+</div>

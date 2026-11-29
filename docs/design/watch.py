@@ -150,6 +150,22 @@ def city(s, p):
     return svg(s, b)
 
 
+def backdrop(p):
+    """The tile alone, 480x480, for the watch app's background image (common/images/tile-*.png); both shapes show its centre."""
+    s = S("gt")
+    s.w = s.h = 480
+    s.cx = 240
+    q = P(p.name)
+    q.ground = BLACK
+    lines = pattern(q, 480, 480, 120.0).replace('stroke-width="4"', 'stroke-width="2"').replace('stroke-width="8"', 'stroke-width="4"')
+    lines = lines.replace('stroke-opacity="0.09"', 'stroke-opacity="0.34"')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">'
+            f'<defs><radialGradient id="hush"><stop offset="0" stop-color="{BLACK}" stop-opacity="0.85"/>'
+            f'<stop offset="0.5" stop-color="{BLACK}" stop-opacity="0.6"/><stop offset="1" stop-color="{BLACK}" stop-opacity="0"/></radialGradient></defs>'
+            f'<rect width="480" height="480" fill="{BLACK}"/>{lines}'
+            f'<ellipse cx="240" cy="240" rx="{466 * 0.48}" ry="{466 * 0.48}" fill="url(#hush)"/></svg>')
+
+
 SCREENS = [("1-beranda", home), ("2-jadwal", times), ("3-setelan", settings), ("4-kota", city)]
 
 if __name__ == "__main__":
@@ -160,3 +176,5 @@ if __name__ == "__main__":
             for name, fn in SCREENS:
                 open(os.path.join(OUT, f"{prefix}{shape}-{name}.svg"), "w", encoding="utf-8").write(fn(S(shape), p))
                 print(f"{prefix}{shape}-{name}")
+    for name in ("Kiswah", "Teal Iznik"):  # the only two ornament colours (gold, teal)
+        open(os.path.join(OUT, f"backdrop-{'teal' if name == 'Teal Iznik' else 'gold'}.svg"), "w", encoding="utf-8").write(backdrop(P(name)))

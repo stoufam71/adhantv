@@ -1,0 +1,11 @@
+<div class="root" onswipe="swipe" style="padding-top: {{top}}px;">
+  <text class="title" style="color: {{p.text}};">Kota</text>
+  <text class="caption" style="color: {{p.dim}};">PILIH PROVINSI</text>
+  <list class="list" style="width: {{s.row}}px; height: {{s.h - top - 72}}px;">
+    <list-item for="{{provinces}}" class="item" style="width: {{s.row}}px;" onclick="pick({{$item}})">
+      <div class="pill" style="width: {{s.row}}px; background-color: {{p.surface}}; border-width: {{$item === current ? 3 : 0}}px; border-color: {{p.accent}};">
+        <text class="pill-text" style="color: {{p.text}};">{{$item}}</text>
+      </div>
+    </list-item>
+  </list>
+</div>

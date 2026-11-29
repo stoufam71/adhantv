@@ -1,0 +1,8 @@
+/* Shared by the Kota (province, city) and Tema pages. */
+.root { width: 100%; height: 100%; flex-direction: column; align-items: center; background-color: #000000; }
+.title { width: 100%; height: 32px; font-size: 24px; text-align: center; }
+.caption { width: 100%; height: 20px; margin-top: 4px; font-size: 13px; text-align: center; }
+.list { margin-top: 8px; }
+.item { height: 60px; justify-content: center; }
+.pill { height: 52px; border-radius: 26px; justify-content: center; padding-left: 24px; flex-direction: column; }
+.pill-text { width: 100%; height: 26px; font-size: 20px; }

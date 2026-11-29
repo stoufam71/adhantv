@@ -1,0 +1,51 @@
+<stack class="root" onswipe="swipe">
+  <image src="{{tile}}" class="tile" style="left: {{s.tileX}}px; top: {{s.tileY}}px;" if="{{ready}}"></image>
+  <swiper class="pages" style="width: {{s.w}}px; height: {{s.h}}px;" vertical="true" loop="false" index="{{page}}" onchange="paged" if="{{ready}}">
+    <!-- Beranda -->
+    <div class="page" style="padding-top: {{(s.h - 466) / 2 + 52}}px;">
+      <text class="clock" style="color: {{p.text}};">{{clock}}</text>
+      <text class="date" style="color: {{p.dim}};">{{date}}</text>
+      <text class="label" style="color: {{p.dim}};">SHALAT BERIKUTNYA</text>
+      <text class="next" style="color: {{p.accent}};">{{nextName}}</text>
+      <text class="countdown" style="color: {{p.text}};">{{countdown}}</text>
+      <text class="line" style="color: {{p.dim}};">{{nextLine}}</text>
+    </div>
+    <!-- Jadwal hari ini -->
+    <div class="page" style="padding-top: {{(s.h - 466) / 2 + 46}}px;">
+      <text class="title" style="color: {{p.text}};">Jadwal hari ini</text>
+      <stack for="{{rows}}" class="time-row" style="width: {{s.row}}px;">
+        <div class="time-fill" style="width: {{s.row}}px; background-color: {{$item.past ? '#000000' : p.surface}}; border-color: {{$item.next ? p.accent : p.surface}}; border-width: {{$item.next ? 3 : 0}}px;"></div>
+        <text class="time-name" style="color: {{$item.next ? p.accent : ($item.past ? p.dim : p.text)}};">{{$item.name}}</text>
+        <text class="time-tag" style="color: {{p.accent}};" if="{{$item.next}}">BERIKUT</text>
+        <text class="time-at" style="left: {{s.row - 104}}px; color: {{$item.next ? p.accent : ($item.past ? p.dim : p.text)}};">{{$item.time}}</text>
+      </stack>
+      <text class="foot" style="color: {{p.dim}};">{{footer}}</text>
+    </div>
+    <!-- Setelan -->
+    <div class="page" style="padding-top: {{(s.h - 466) / 2 + 44}}px;">
+      <text class="title" style="color: {{p.text}};">Setelan</text>
+      <div class="set-row" style="width: {{s.row}}px; background-color: {{p.surface}};">
+        <text class="set-label" style="color: {{p.dim}};">Adzan otomatis</text>
+        <text class="set-value" style="color: {{p.dim}};">Atur di ponsel</text>
+      </div>
+      <div class="set-row" style="width: {{s.row}}px; background-color: {{p.surface}};">
+        <text class="set-label" style="color: {{p.dim}};">Pengingat</text>
+        <text class="set-value" style="color: {{p.dim}};">Atur di ponsel</text>
+      </div>
+      <div class="set-row" style="width: {{s.row}}px; background-color: {{p.surface}};" onclick="openTheme">
+        <text class="set-label" style="color: {{p.text}};">Tema warna</text>
+        <text class="set-value" style="color: {{p.accent}};">{{paletteName}}</text>
+      </div>
+      <div class="set-row" style="width: {{s.row}}px; background-color: {{p.surface}};" onclick="openCity">
+        <text class="set-label" style="color: {{p.text}};">Kota</text>
+        <text class="set-value" style="color: {{p.accent}};">{{cityName}}</text>
+      </div>
+      <text class="foot" style="color: {{p.dim}};">Getar adzan dari notifikasi ponsel</text>
+    </div>
+  </swiper>
+  <div class="dots" style="left: {{s.w - 19}}px; top: {{s.h / 2 - 26}}px;" if="{{ready}}">
+    <div class="dot" style="height: {{page === 0 ? 16 : 6}}px; background-color: {{page === 0 ? p.accent : p.dim}};"></div>
+    <div class="dot" style="height: {{page === 1 ? 16 : 6}}px; background-color: {{page === 1 ? p.accent : p.dim}};"></div>
+    <div class="dot" style="height: {{page === 2 ? 16 : 6}}px; background-color: {{page === 2 ? p.accent : p.dim}};"></div>
+  </div>
+</stack>
