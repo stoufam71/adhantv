@@ -14,3 +14,5 @@ __pycache__/
 # DevEco / hvigor state
 .hvigor/
 oh_modules/
+node_modules/
+tools/.cache/
