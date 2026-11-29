@@ -1,0 +1,478 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		240C5BF38DF52E86EECD81F1 /* cities.json in Resources */ = {isa = PBXBuildFile; fileRef = 1EDB9015AE0A7111982316C6 /* cities.json */; };
+		3DA495E88B5E143F6F6A3348 /* AdzanPhoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03E89DF2C583AFC2E2D5A917 /* AdzanPhoneTests.swift */; };
+		41B25871967FFACB9FF9121A /* CityPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = D69F104344BB54125B4E147E /* CityPicker.swift */; };
+		43EDEDFB27EB6EE120B693F9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD074A325129144C3FC7545B /* SettingsView.swift */; };
+		44BF22063761DBA93A58385B /* Prefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55FFE750BFC5AD632E4037B4 /* Prefs.swift */; };
+		838D86050F05080778C9454A /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BBBA915B270481BC69E38C7 /* Palette.swift */; };
+		91DA7CCEF90925593DEFB3D8 /* AdzanPhoneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE77F7EC6EF02EE04188CAE /* AdzanPhoneApp.swift */; };
+		AA48B0CCAD2878921A44A72D /* Schedule.swift in Sources */ = {isa = PBXBuildFile; fileRef = A932AD032E4671917581EE34 /* Schedule.swift */; };
+		BA1A35C520230F1C61BB2F68 /* Notifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F1E171C5802798E603223C9 /* Notifications.swift */; };
+		C6C6FBE57247E57C6F1F81CF /* MyQuran.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57E0E2B54A41354F899256AC /* MyQuran.swift */; };
+		D8403E896BEAFC16E7330F37 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 6A97E92EB4E05FE41EC3F1B5 /* Adhan */; };
+		FB2BBF9023B9E1D00625C317 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA7743AC37691E7147D099E6 /* HomeView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3BB104C56E35786CC2270C8A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0528E38BCAF52854B2F6D414 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA9AE6FC85116A1E09E07509;
+			remoteInfo = AdzanPhone;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		03E89DF2C583AFC2E2D5A917 /* AdzanPhoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdzanPhoneTests.swift; sourceTree = "<group>"; };
+		1EDB9015AE0A7111982316C6 /* cities.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = cities.json; sourceTree = "<group>"; };
+		2963D6DF7D81E9ACCC94429C /* AdzanPhoneTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = AdzanPhoneTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		408F03362518A3959879D22C /* AdzanPhone.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AdzanPhone.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		44FF34A2E239CFC1331220BE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		55FFE750BFC5AD632E4037B4 /* Prefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Prefs.swift; sourceTree = "<group>"; };
+		57E0E2B54A41354F899256AC /* MyQuran.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyQuran.swift; sourceTree = "<group>"; };
+		6BBBA915B270481BC69E38C7 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
+		9F1E171C5802798E603223C9 /* Notifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifications.swift; sourceTree = "<group>"; };
+		A932AD032E4671917581EE34 /* Schedule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Schedule.swift; sourceTree = "<group>"; };
+		BDE77F7EC6EF02EE04188CAE /* AdzanPhoneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdzanPhoneApp.swift; sourceTree = "<group>"; };
+		D69F104344BB54125B4E147E /* CityPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CityPicker.swift; sourceTree = "<group>"; };
+		DD074A325129144C3FC7545B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		FA7743AC37691E7147D099E6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		B1AFC55FF6326C5D204FCDE7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D8403E896BEAFC16E7330F37 /* Adhan in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		11088A9F87913E58171A4228 = {
+			isa = PBXGroup;
+			children = (
+				D0856F824EE000CA7971025F /* AdzanPhone */,
+				6A99104740F3E6957F17C4AE /* AdzanPhoneTests */,
+				14F11FE77B236BD6A68CD701 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		14F11FE77B236BD6A68CD701 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				408F03362518A3959879D22C /* AdzanPhone.app */,
+				2963D6DF7D81E9ACCC94429C /* AdzanPhoneTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6A99104740F3E6957F17C4AE /* AdzanPhoneTests */ = {
+			isa = PBXGroup;
+			children = (
+				03E89DF2C583AFC2E2D5A917 /* AdzanPhoneTests.swift */,
+			);
+			path = AdzanPhoneTests;
+			sourceTree = "<group>";
+		};
+		D0856F824EE000CA7971025F /* AdzanPhone */ = {
+			isa = PBXGroup;
+			children = (
+				BDE77F7EC6EF02EE04188CAE /* AdzanPhoneApp.swift */,
+				1EDB9015AE0A7111982316C6 /* cities.json */,
+				D69F104344BB54125B4E147E /* CityPicker.swift */,
+				FA7743AC37691E7147D099E6 /* HomeView.swift */,
+				44FF34A2E239CFC1331220BE /* Info.plist */,
+				57E0E2B54A41354F899256AC /* MyQuran.swift */,
+				9F1E171C5802798E603223C9 /* Notifications.swift */,
+				6BBBA915B270481BC69E38C7 /* Palette.swift */,
+				55FFE750BFC5AD632E4037B4 /* Prefs.swift */,
+				A932AD032E4671917581EE34 /* Schedule.swift */,
+				DD074A325129144C3FC7545B /* SettingsView.swift */,
+			);
+			path = AdzanPhone;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CA9AE6FC85116A1E09E07509 /* AdzanPhone */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 24ABA84E362DC69A8DAC58E4 /* Build configuration list for PBXNativeTarget "AdzanPhone" */;
+			buildPhases = (
+				DA3AF54BA9BF6FAE6B625779 /* Sources */,
+				DC6D4366779288A86E543A02 /* Resources */,
+				B1AFC55FF6326C5D204FCDE7 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AdzanPhone;
+			packageProductDependencies = (
+				6A97E92EB4E05FE41EC3F1B5 /* Adhan */,
+			);
+			productName = AdzanPhone;
+			productReference = 408F03362518A3959879D22C /* AdzanPhone.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D6F65E65C42372F6D68A5CEE /* AdzanPhoneTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 70C70D09B73CFA89822EF2A4 /* Build configuration list for PBXNativeTarget "AdzanPhoneTests" */;
+			buildPhases = (
+				4B11E42376C1EB727476735B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6C12A6DBADF421B9A7E89C46 /* PBXTargetDependency */,
+			);
+			name = AdzanPhoneTests;
+			packageProductDependencies = (
+			);
+			productName = AdzanPhoneTests;
+			productReference = 2963D6DF7D81E9ACCC94429C /* AdzanPhoneTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0528E38BCAF52854B2F6D414 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					CA9AE6FC85116A1E09E07509 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					D6F65E65C42372F6D68A5CEE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8EC7EAC2AC84A9155E9AFCEC /* Build configuration list for PBXProject "AdzanPhone" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 11088A9F87913E58171A4228;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				23D9511D8E5BDDF2ECA0AABB /* XCRemoteSwiftPackageReference "adhan-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 14F11FE77B236BD6A68CD701 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CA9AE6FC85116A1E09E07509 /* AdzanPhone */,
+				D6F65E65C42372F6D68A5CEE /* AdzanPhoneTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		DC6D4366779288A86E543A02 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				240C5BF38DF52E86EECD81F1 /* cities.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4B11E42376C1EB727476735B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DA495E88B5E143F6F6A3348 /* AdzanPhoneTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA3AF54BA9BF6FAE6B625779 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				91DA7CCEF90925593DEFB3D8 /* AdzanPhoneApp.swift in Sources */,
+				41B25871967FFACB9FF9121A /* CityPicker.swift in Sources */,
+				FB2BBF9023B9E1D00625C317 /* HomeView.swift in Sources */,
+				C6C6FBE57247E57C6F1F81CF /* MyQuran.swift in Sources */,
+				BA1A35C520230F1C61BB2F68 /* Notifications.swift in Sources */,
+				838D86050F05080778C9454A /* Palette.swift in Sources */,
+				44BF22063761DBA93A58385B /* Prefs.swift in Sources */,
+				AA48B0CCAD2878921A44A72D /* Schedule.swift in Sources */,
+				43EDEDFB27EB6EE120B693F9 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6C12A6DBADF421B9A7E89C46 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA9AE6FC85116A1E09E07509 /* AdzanPhone */;
+			targetProxy = 3BB104C56E35786CC2270C8A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12B701C9AD4AA79FE0F4CD37 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		313DE80C864399A2A40169F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		71AC404A6A1458F95BE68620 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = AdzanPhone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.adzantv.phone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A426D1FAF995885B574762C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.adzantv.AdzanPhoneTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdzanPhone.app/AdzanPhone";
+			};
+			name = Debug;
+		};
+		AE8C933C95039D6798A12C08 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = AdzanPhone/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.adzantv.phone;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BBBE7DD44259F9539ECFF927 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.adzantv.AdzanPhoneTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AdzanPhone.app/AdzanPhone";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		24ABA84E362DC69A8DAC58E4 /* Build configuration list for PBXNativeTarget "AdzanPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AE8C933C95039D6798A12C08 /* Debug */,
+				71AC404A6A1458F95BE68620 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		70C70D09B73CFA89822EF2A4 /* Build configuration list for PBXNativeTarget "AdzanPhoneTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A426D1FAF995885B574762C0 /* Debug */,
+				BBBE7DD44259F9539ECFF927 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8EC7EAC2AC84A9155E9AFCEC /* Build configuration list for PBXProject "AdzanPhone" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				313DE80C864399A2A40169F4 /* Debug */,
+				12B701C9AD4AA79FE0F4CD37 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		23D9511D8E5BDDF2ECA0AABB /* XCRemoteSwiftPackageReference "adhan-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/batoulapps/adhan-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.5.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6A97E92EB4E05FE41EC3F1B5 /* Adhan */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 23D9511D8E5BDDF2ECA0AABB /* XCRemoteSwiftPackageReference "adhan-swift" */;
+			productName = Adhan;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 0528E38BCAF52854B2F6D414 /* Project object */;
+}

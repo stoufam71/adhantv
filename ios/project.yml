@@ -1,0 +1,51 @@
+name: AdzanPhone
+options:
+  bundleIdPrefix: id.adzantv
+  deploymentTarget:
+    iOS: "17.0"
+packages:
+  Adhan:
+    url: https://github.com/batoulapps/adhan-swift
+    from: 1.5.0
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  AdzanPhone:
+    type: application
+    platform: iOS
+    sources: [AdzanPhone]
+    dependencies:
+      - package: Adhan
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.adzantv.phone
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: AdzanPhone/Info.plist
+      properties:
+        CFBundleDisplayName: Adzan
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocationWhenInUseUsageDescription: Untuk mencari kota terdekat saat Deteksi ulang.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [id.adzantv.phone.refresh]
+  AdzanPhoneTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [AdzanPhoneTests]
+    dependencies:
+      - target: AdzanPhone
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  AdzanPhone:
+    build:
+      targets:
+        AdzanPhone: all
+        AdzanPhoneTests: [test]
+    test:
+      targets: [AdzanPhoneTests]
