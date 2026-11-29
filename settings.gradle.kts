@@ -34,3 +34,4 @@ rootProject.name = "AdzanTV"
 
 include(":app")
 include(":core")
+include(":phone")
