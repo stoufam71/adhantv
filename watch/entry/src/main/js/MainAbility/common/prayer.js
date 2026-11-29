@@ -4,7 +4,7 @@
 // shortcut: no high-latitude/polar safeguards, fine for Indonesia (|lat| < 11°); add them if the city list ever leaves the tropics.
 
 var RAD = Math.PI / 180;
-var FAJR = 20, ISHA = 18, SHADOW = 1;
+var FAJR = 20, ISHA = 18, SHADOW = 1, SUN = -50 / 60; // SUN: sunrise/sunset altitude on a flat horizon
 var ADJUST = [2, -2, 2, 2, 2, 2]; // Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya
 
 function unwind(a) { return a - 360 * Math.floor(a / 360); }
@@ -42,7 +42,7 @@ function solar(jd) {
 function interpolate(y2, y1, y3, n) { var a = y2 - y1, b = y3 - y2; return y2 + n / 2 * (a + b + n * (b - a)); }
 function interpolateAngles(y2, y1, y3, n) { var a = unwind(y2 - y1), b = unwind(y3 - y2); return y2 + n / 2 * (a + b + n * (b - a)); }
 
-function day(lat, lon, y, m, d) {
+function day(lat, lon, y, m, d, dip, twilight) {
   var jd = julianDay(y, m, d);
   var s = solar(jd), p = solar(jd - 1), n = solar(jd + 1);
   var Lw = -lon;
@@ -62,7 +62,8 @@ function day(lat, lon, y, m, d) {
   var a = unwind(interpolateAngles(s.ra, p.ra, n.ra, m0));
   var transit = (m0 - quadrantShift(theta - Lw - a) / 360) * 24;
   var asrAngle = Math.atan(1 / (SHADOW + Math.tan(Math.abs(lat - s.dec) * RAD))) / RAD;
-  return [hourAngle(-FAJR, false), hourAngle(-50 / 60, false), transit, hourAngle(asrAngle, true), hourAngle(-50 / 60, true), hourAngle(-ISHA, true)];
+  // dip lowers sunrise/sunset and twilight lowers Subuh/Isya, as Kemenag's schedules do for a city's elevation
+  return [hourAngle(-FAJR - twilight, false), hourAngle(SUN - dip, false), transit, hourAngle(asrAngle, true), hourAngle(SUN - dip, true), hourAngle(-ISHA - twilight, true)];
 }
 
 // Hours (UTC, fractional) to whole seconds, truncated the way adhan's TimeComponents does.
@@ -73,12 +74,20 @@ function seconds(hours) {
 
 export default {
   // Minutes after local midnight for Subuh, Terbit, Dzuhur, Ashar, Maghrib, Isya. tz: minutes east of UTC.
-  times: function (lat, lon, y, m, d, tz) {
-    var hours = day(lat, lon, y, m, d), out = [];
+  // dip, twilight: degrees that lower sunrise/sunset and Subuh/Isya for the city's elevation (fitted in cities.js);
+  // leave them out for the TV's flat horizon.
+  times: function (lat, lon, y, m, d, tz, dip, twilight) {
+    var hours = day(lat, lon, y, m, d, dip || 0, twilight || 0), out = [];
     for (var i = 0; i < 6; i++) {
       var s = seconds(hours[i]) + ADJUST[i] * 60;
       out.push(Math.round(s / 60) + tz); // adhan rounds :30 s up, as Math.round does
     }
+    return out;
+  },
+  // Unrounded minutes (with ihtiyat) for fitting coordinates in tools/cities.mjs.
+  exact: function (lat, lon, y, m, d, tz, dip, twilight) {
+    var hours = day(lat, lon, y, m, d, dip, twilight), out = [];
+    for (var i = 0; i < 6; i++) out.push(hours[i] * 60 + ADJUST[i] + tz);
     return out;
   }
 };
