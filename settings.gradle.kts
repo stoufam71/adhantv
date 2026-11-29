@@ -33,3 +33,4 @@ plugins {
 rootProject.name = "AdzanTV"
 
 include(":app")
+include(":core")
