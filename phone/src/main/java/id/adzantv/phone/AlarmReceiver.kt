@@ -21,9 +21,14 @@ class AlarmReceiver : BroadcastReceiver() {
           val prefs = PhonePrefs(ctx)
           Notifier.post(ctx, prayer, prayerAt, prefs.cityName, if (reminder) prefs.reminderMinutes else null)
         }
+      } catch (e: Exception) {
+        Log.e("AdzanPhone", "posting the alert failed", e)
+      }
+      // re-arm even when posting failed, or every later alert is lost until the app is opened
+      try {
         PhoneScheduler.reschedule(ctx)
       } catch (e: Exception) {
-        Log.e("AdzanPhone", "alarm handling failed", e)
+        Log.e("AdzanPhone", "re-arming failed", e)
       } finally {
         pending.finish()
       }

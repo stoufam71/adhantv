@@ -7,6 +7,8 @@ struct AdzanPhoneApp: App {
   @State private var model = Model()
   @Environment(\.scenePhase) private var phase
 
+  init() { UNUserNotificationCenter.current().delegate = Presenter.shared }
+
   var body: some Scene {
     WindowGroup {
       let p = Palette.of(prefs.settings.palette)
@@ -25,16 +27,30 @@ struct AdzanPhoneApp: App {
   }
 }
 
+/** Shows alerts while the app is open too; iOS hides them by default, and Huawei Health only forwards what is shown. */
+final class Presenter: NSObject, UNUserNotificationCenterDelegate {
+  static let shared = Presenter()
+  func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
+    [.banner, .list, .sound]
+  }
+}
+
 /** Today's and the coming days' times plus notification permission, shared by both screens. */
 @MainActor @Observable final class Model {
   var days: [DayTimes] = []
   var alertsDenied = false
+  private var pending: Task<[DayTimes], Never>?
 
   func refresh(_ s: Settings, askPermission: Bool = false) async {
     let center = UNUserNotificationCenter.current()
     if askPermission { _ = try? await center.requestAuthorization(options: [.alert, .sound]) }
     alertsDenied = await center.notificationSettings().authorizationStatus == .denied
-    days = await Self.reschedule(s)
+    // one reschedule at a time, in order, so the latest settings are the ones left pending
+    let previous = pending
+    let task = Task { _ = await previous?.value; return await Self.reschedule(s) }
+    pending = task
+    let result = await task.value
+    if pending == task { days = result }
   }
 
   /** Loads the schedule and rebuilds the notification window; also run from the background refresh task. */
