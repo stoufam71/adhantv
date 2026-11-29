@@ -5,7 +5,7 @@ export default {
   get: function (done) {
     function shape(w, h, round) {
       var k = Math.min(w, h) / 466;
-      done({ w: w, h: h, round: round, k: k, row: Math.round(round ? 320 * k : w - 48 * k), tileX: Math.round((w - 480) / 2), tileY: Math.round((h - 480) / 2) });
+      done({ w: w, h: h, round: round, k: k, row: Math.round(round ? 320 * k : w - 48 * k), tileX: Math.round((w - 480) / 2), tileY: Math.round((h - 480) / 2), top: Math.round((h - 466) / 2 + 44) });
     }
     device.getInfo({
       success: function (info) {

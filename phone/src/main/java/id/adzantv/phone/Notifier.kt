@@ -40,7 +40,8 @@ object Notifier {
     val open = PendingIntent.getActivity(
       ctx, 0, Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
-    val n = NotificationCompat.Builder(ctx, if (reminderMinutes == null) ADHAN_CHANNEL else REMINDER_CHANNEL)
+    val adhan = reminderMinutes == null
+    val n = NotificationCompat.Builder(ctx, if (adhan) ADHAN_CHANNEL else REMINDER_CHANNEL)
       .setSmallIcon(R.drawable.ic_notify)
       .setContentTitle(title)
       .setContentText(body)
@@ -52,7 +53,7 @@ object Notifier {
       .setContentIntent(open)
       .setAutoCancel(true)
       .build()
-    nm.notify(if (reminderMinutes == null) 1 else 2, n)
+    nm.notify(if (adhan) 1 else 2, n)
   }
 
   private fun createChannels(ctx: Context) {

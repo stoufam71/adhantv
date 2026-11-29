@@ -32,17 +32,23 @@ def mihrab(p, x, y, w, h, stroke=3, line=None, floor=900.0):
     return arch_mihrab(p, x, y, w, h, stroke, line, floor) if TILE is None else ""
 
 
-def tile(s):
-    """Rosette strapwork (the TV screensaver's tile) at watch scale, fading out behind the centred text."""
-    q = P(TILE.name)
+HUSH = (f'<radialGradient id="hush"><stop offset="0" stop-color="{BLACK}" stop-opacity="0.85"/>'
+        f'<stop offset="0.5" stop-color="{BLACK}" stop-opacity="0.6"/><stop offset="1" stop-color="{BLACK}" stop-opacity="0"/></radialGradient>')
+
+
+def strapwork(p, w, h):
+    """Rosette strapwork (the TV screensaver's tile) at watch scale: thinner lines, stronger on true black."""
+    q = P(p.name)
     q.ground = BLACK
-    lines = pattern(q, s.w, s.h, 120.0).replace('stroke-width="4"', 'stroke-width="2"').replace('stroke-width="8"', 'stroke-width="4"')
-    lines = lines.replace('stroke-opacity="0.09"', 'stroke-opacity="0.34"')
+    lines = pattern(q, w, h, 120.0).replace('stroke-width="4"', 'stroke-width="2"').replace('stroke-width="8"', 'stroke-width="4"')
+    return lines.replace('stroke-opacity="0.09"', 'stroke-opacity="0.34"')
+
+
+def tile(s):
+    """The strapwork clipped to the screen, fading out behind the centred text."""
     clip = (f'<circle cx="{s.cx}" cy="{s.h / 2}" r="{s.w / 2}"/>' if s.shape == "gt" else R(0, 0, s.w, s.h, r=72))
-    return (f'<defs><clipPath id="screen">{clip}</clipPath>'
-            f'<radialGradient id="hush"><stop offset="0" stop-color="{BLACK}" stop-opacity="0.85"/>'
-            f'<stop offset="0.5" stop-color="{BLACK}" stop-opacity="0.6"/><stop offset="1" stop-color="{BLACK}" stop-opacity="0"/></radialGradient></defs>'
-            f'<g clip-path="url(#screen)">{lines}</g>'
+    return (f'<defs><clipPath id="screen">{clip}</clipPath>{HUSH}</defs>'
+            f'<g clip-path="url(#screen)">{strapwork(TILE, s.w, s.h)}</g>'
             f'<ellipse cx="{s.cx}" cy="{s.h / 2}" rx="{s.w * 0.48}" ry="{s.h * 0.48}" fill="url(#hush)"/>')
 
 
@@ -152,17 +158,8 @@ def city(s, p):
 
 def backdrop(p):
     """The tile alone, 480x480, for the watch app's background image (common/images/tile-*.png); both shapes show its centre."""
-    s = S("gt")
-    s.w = s.h = 480
-    s.cx = 240
-    q = P(p.name)
-    q.ground = BLACK
-    lines = pattern(q, 480, 480, 120.0).replace('stroke-width="4"', 'stroke-width="2"').replace('stroke-width="8"', 'stroke-width="4"')
-    lines = lines.replace('stroke-opacity="0.09"', 'stroke-opacity="0.34"')
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">'
-            f'<defs><radialGradient id="hush"><stop offset="0" stop-color="{BLACK}" stop-opacity="0.85"/>'
-            f'<stop offset="0.5" stop-color="{BLACK}" stop-opacity="0.6"/><stop offset="1" stop-color="{BLACK}" stop-opacity="0"/></radialGradient></defs>'
-            f'<rect width="480" height="480" fill="{BLACK}"/>{lines}'
+            f'<defs>{HUSH}</defs><rect width="480" height="480" fill="{BLACK}"/>{strapwork(p, 480, 480)}'
             f'<ellipse cx="240" cy="240" rx="{466 * 0.48}" ry="{466 * 0.48}" fill="url(#hush)"/></svg>')
 
 

@@ -11,7 +11,6 @@ function now() {
     sec: d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds(), tz: -d.getTimezoneOffset()
   };
 }
-function two(n) { return n < 10 ? '0' + n : '' + n; }
 
 export default {
   data: {
@@ -44,13 +43,19 @@ export default {
   },
   tick() {
     var n = now();
-    var day = schedule.day(this.city, n);
-    this.clock = two(Math.floor(n.sec / 3600)) + ':' + two(Math.floor(n.sec / 60) % 60);
-    this.date = schedule.dateText(n);
-    this.nextName = day.next.name;
-    this.countdown = schedule.countdown(day.next.inSec);
-    this.nextLine = 'Adzan ' + day.next.time + '  ·  perkiraan';
-    if (!this.rows.length || n.sec % 60 === 0) this.rows = day.rows;
+    // the times change only with the minute; the solver is too heavy for the watch to run every second
+    var minute = Math.floor(n.sec / 60);
+    if (minute !== this.minute) {
+      var day = schedule.day(this.city, n);
+      this.minute = minute;
+      this.nextAt = n.sec + day.next.inSec;
+      this.clock = schedule.hm(minute);
+      this.date = schedule.dateText(n);
+      this.nextName = day.next.name;
+      this.nextLine = 'Adzan ' + day.next.time + '  ·  perkiraan';
+      this.rows = day.rows;
+    }
+    this.countdown = schedule.countdown(this.nextAt - n.sec);
   },
   paged(e) {
     this.page = e.index;

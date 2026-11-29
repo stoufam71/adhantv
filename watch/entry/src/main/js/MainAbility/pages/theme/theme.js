@@ -9,7 +9,7 @@ export default {
     var self = this;
     screen.get(function (s) {
       self.s = s;
-      self.top = Math.round((s.h - 466) / 2 + 44);
+      self.top = s.top;
       settings.load(function (st) { self.p = st.palette; });
     });
   },
