@@ -82,6 +82,31 @@ final class AdzanPhoneTests: XCTestCase {
     XCTAssertTrue(t.estimated)
   }
 
+  /** Kemenag (myQuran) January 2026 times; the calculator uses each city's fitted row from cities.json. */
+  func testFallbackWithDipsMatchesKemenag() throws {
+    let kemenag: [(String, String, Int, [String])] = [
+      ("1219", "Asia/Jakarta", 1, ["04:15", "05:30", "11:56", "15:22", "18:16", "19:27"]),
+      ("1219", "Asia/Jakarta", 15, ["04:23", "05:37", "12:02", "15:26", "18:21", "19:31"]),
+      ("1219", "Asia/Jakarta", 31, ["04:31", "05:43", "12:06", "15:26", "18:23", "19:31"]),
+      ("3319", "Asia/Jayapura", 1, ["04:21", "05:40", "12:01", "15:27", "18:16", "19:31"]),
+      ("3319", "Asia/Jayapura", 15, ["04:29", "05:46", "12:07", "15:31", "18:21", "19:35"]),
+      ("3319", "Asia/Jayapura", 31, ["04:36", "05:52", "12:11", "15:32", "18:24", "19:36"]),
+    ]
+    for (id, zone, d, want) in kemenag {
+      let city = try XCTUnwrap(City.byId(id))
+      var c = Calendar(identifier: .gregorian)
+      c.timeZone = TimeZone(identifier: zone)!
+      let t = try XCTUnwrap(Schedule.calculate(lat: city.lat, lon: city.lon, dip: city.dip, twilight: city.twilight,
+                                               day: DateComponents(year: 2026, month: 1, day: d)))
+      for (p, w) in zip(Prayer.allCases, want) {
+        let got = t.times[p]!
+        let kemenagAt = c.date(bySettingHour: Int(w.prefix(2))!, minute: Int(w.suffix(2))!, second: 0,
+                               of: c.date(from: DateComponents(year: 2026, month: 1, day: d))!)!
+        XCTAssertLessThanOrEqual(abs(got.timeIntervalSince(kemenagAt)), 120, "\(id) \(p) Jan \(d): \(Notifications.hm(got, c)) vs \(w)")
+      }
+    }
+  }
+
   func testNextSkipsTerbitAndCurrentMinute() {
     XCTAssertEqual(Schedule.next(after: at(14, 4, 1), in: [day(14)])?.prayer, .dzuhur)
   }

@@ -41,21 +41,30 @@ object PhoneScheduler {
     )
   }
 
-  fun day(ctx: Context, date: LocalDate): PrayerTimes {
+  /** [offline]: month cache or calculator only, so it returns without waiting on the network. */
+  fun day(ctx: Context, date: LocalDate, offline: Boolean = false): PrayerTimes {
     val prefs = PhonePrefs(ctx)
-    return ScheduleRepository(ctx.filesDir, MyQuranClient()) { FallbackCalculator(prefs.lat, prefs.lon).forDate(it) }
+    val client = if (offline) MyQuranClient { throw java.io.IOException("offline") } else MyQuranClient()
+    return ScheduleRepository(ctx.filesDir, client) { FallbackCalculator(prefs.lat, prefs.lon, prefs.dip, prefs.twilight).forDate(it) }
       .forDate(prefs.cityId, date)
   }
 
+  /** Whether a delivered alarm should post, and for which prayer; null drops it. */
+  fun alertFor(prayerName: String?, reminder: Boolean, prayerAt: Long, now: Long): Prayer? {
+    val prayer = prayerName?.let { runCatching { Prayer.valueOf(it) }.getOrNull() } ?: return null
+    // a reminder delivered after its prayer began would say "5 menit lagi" about the past
+    return if (reminder && now >= prayerAt) null else prayer
+  }
+
   @Synchronized // settings taps each start a reschedule; the last one in must win
-  fun reschedule(ctx: Context) {
+  fun reschedule(ctx: Context, offline: Boolean = false) {
     val prefs = PhonePrefs(ctx)
     val now = ZonedDateTime.now()
     // no city yet: nothing to alert for
     val adhanOn = prefs.cityId != null && prefs.adhanOn
     val reminderOn = prefs.cityId != null && prefs.reminderOn
     plan(adhanOn, reminderOn, prefs.reminderMinutes, prefs.reminderPrayers, now) {
-      day(ctx, now.toLocalDate()) to day(ctx, now.toLocalDate().plusDays(1))
+      day(ctx, now.toLocalDate(), offline) to day(ctx, now.toLocalDate().plusDays(1), offline)
     }.forEach { (slot, alarm) -> if (alarm == null) cancel(ctx, slot) else set(ctx, slot, alarm) }
   }
 

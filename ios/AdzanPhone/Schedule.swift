@@ -12,6 +12,8 @@ struct City: Identifiable, Hashable {
   let id: String
   let rawName: String
   let lat, lon: Double
+  /** Degrees that lower sunrise/sunset and Subuh/Isya for the city's elevation, fitted with the coordinates. */
+  var dip = 0.0, twilight = 0.0
 
   /** "KOTA BANDUNG" reads "Kota Bandung". */
   var name: String { rawName.capitalized }
@@ -22,9 +24,10 @@ struct City: Identifiable, Hashable {
           let rows = try? JSONSerialization.jsonObject(with: data) as? [[Any]]
     else { return [] }
     return rows.compactMap { r in
-      guard r.count >= 5, let id = r[0] as? String, let name = r[1] as? String,
-            let lat = (r[3] as? NSNumber)?.doubleValue, let lon = (r[4] as? NSNumber)?.doubleValue else { return nil }
-      return City(id: id, rawName: name, lat: lat, lon: lon)
+      guard r.count >= 7, let id = r[0] as? String, let name = r[1] as? String,
+            let lat = (r[3] as? NSNumber)?.doubleValue, let lon = (r[4] as? NSNumber)?.doubleValue,
+            let dip = (r[5] as? NSNumber)?.doubleValue, let twilight = (r[6] as? NSNumber)?.doubleValue else { return nil }
+      return City(id: id, rawName: name, lat: lat, lon: lon, dip: dip, twilight: twilight)
     }
   }()
 
@@ -44,15 +47,26 @@ struct City: Identifiable, Hashable {
 }
 
 enum Schedule {
-  /** Offline Kemenag-style times, as the TV's FallbackCalculator: Fajr 20°, Isha 18°, Shafi'i, ihtiyat minutes. */
-  static func calculate(lat: Double, lon: Double, day: DateComponents) -> DayTimes? {
+  /**
+   * Offline Kemenag-style times, as the TV's FallbackCalculator: Fajr 20°, Isha 18°, Shafi'i, ihtiyat minutes,
+   * with [dip] lowering sunrise/sunset and [twilight] lowering Subuh/Isya (0 is a flat horizon).
+   */
+  static func calculate(lat: Double, lon: Double, dip: Double = 0, twilight: Double = 0, day: DateComponents) -> DayTimes? {
+    let at = Coordinates(latitude: lat, longitude: lon)
     var p = CalculationMethod.other.params
-    p.fajrAngle = 20
-    p.ishaAngle = 18
+    p.fajrAngle = 20 + twilight
+    p.ishaAngle = 18 + twilight
     p.madhab = .shafi
     p.adjustments = PrayerAdjustments(fajr: 2, sunrise: -2, dhuhr: 2, asr: 2, maghrib: 2, isha: 2)
-    guard let t = PrayerTimes(coordinates: Coordinates(latitude: lat, longitude: lon), date: day, calculationParameters: p) else { return nil }
-    return DayTimes(times: [.subuh: t.fajr, .terbit: t.sunrise, .dzuhur: t.dhuhr, .ashar: t.asr, .maghrib: t.maghrib, .isya: t.isha], estimated: true)
+    // adhan has no sunrise/sunset altitude setting, so a second run's Fajr/Isha angles stand in for them:
+    // the same solver, rounding and ihtiyat as its own sunrise (-50') and sunset
+    var h = p
+    h.fajrAngle = 50.0 / 60 + dip
+    h.ishaAngle = 50.0 / 60 + dip
+    h.adjustments = PrayerAdjustments(fajr: -2, isha: 2)
+    guard let t = PrayerTimes(coordinates: at, date: day, calculationParameters: p),
+          let horizon = PrayerTimes(coordinates: at, date: day, calculationParameters: h) else { return nil }
+    return DayTimes(times: [.subuh: t.fajr, .terbit: horizon.fajr, .dzuhur: t.dhuhr, .ashar: t.asr, .maghrib: horizon.isha, .isya: t.isha], estimated: true)
   }
 
   /**
@@ -81,7 +95,7 @@ enum Schedule {
         }
       }
       let dayKey = String(format: "%04d-%02d-%02d", y, m, d)
-      if let day = months[monthKey]?[dayKey] ?? calculate(lat: city.lat, lon: city.lon, day: c) { out.append(day) }
+      if let day = months[monthKey]?[dayKey] ?? calculate(lat: city.lat, lon: city.lon, dip: city.dip, twilight: city.twilight, day: c) { out.append(day) }
     }
     return out
   }

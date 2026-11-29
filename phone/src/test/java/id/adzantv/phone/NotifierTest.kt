@@ -19,8 +19,4 @@ class NotifierTest {
       Notifier.text(Prayer.MAGHRIB, LocalTime.of(17, 50), "KOTA BANDUNG", reminderMinutes = 5),
     )
   }
-
-  @Test fun kabupatenIsTitleCased() {
-    assertEquals("Kab. Aceh Barat", Notifier.titleCase("KAB. ACEH BARAT"))
-  }
 }

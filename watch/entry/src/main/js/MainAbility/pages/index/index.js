@@ -2,7 +2,6 @@ import app from '@system.app';
 import router from '@system.router';
 import schedule from '../../common/schedule.js';
 import settings from '../../common/settings.js';
-import screen from '../../common/screen.js';
 
 function now() {
   var d = new Date();
@@ -23,19 +22,15 @@ export default {
   },
   onInit() {
     var self = this;
-    screen.get(function (s) {
-      self.s = s;
-      settings.load(function (st) {
-        self.city = st.city;
-        self.p = st.palette;
-        self.tile = '/common/images/tile-' + st.palette.tile + '.png';
-        self.cityName = schedule.cityName(st.city[1]);
-        self.paletteName = st.palette.name;
-        self.footer = 'Perkiraan  ·  ' + self.cityName;
-        self.tick();
-        self.ready = true;
-        self.timer = setInterval(function () { self.tick(); }, 1000);
-      });
+    settings.boot(this, function (st) {
+      self.city = st.city;
+      self.tile = '/common/images/tile-' + st.palette.tile + '.png';
+      self.cityName = schedule.cityName(st.city[1]);
+      self.paletteName = st.palette.name;
+      self.footer = 'Perkiraan  ·  ' + self.cityName;
+      self.tick();
+      self.ready = true;
+      self.timer = setInterval(function () { self.tick(); }, 1000);
     });
   },
   onDestroy() {

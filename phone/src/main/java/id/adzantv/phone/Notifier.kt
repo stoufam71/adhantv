@@ -27,9 +27,6 @@ object Notifier {
     return title to body
   }
 
-  /** "KAB. ACEH BARAT" to "Kab. Aceh Barat". */
-  fun titleCase(s: String) = s.lowercase().split(" ").joinToString(" ") { w -> w.replaceFirstChar { it.uppercase() } }
-
   @SuppressLint("MissingPermission") // checked by areNotificationsEnabled
   fun post(ctx: Context, prayer: Prayer, prayerAt: Long, city: String?, reminderMinutes: Int?) {
     val nm = NotificationManagerCompat.from(ctx)

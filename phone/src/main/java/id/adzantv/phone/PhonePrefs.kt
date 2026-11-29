@@ -21,6 +21,14 @@ class PhonePrefs(context: Context) : CityStore {
   override var lon: Double?
     get() = sp.getString("lon", null)?.toDouble()
     set(v) = sp.edit { putString("lon", v?.toString()) }
+  /** Degrees that lower sunrise/sunset and Subuh/Isya for the city's elevation; see CityRow. */
+  var dip: Double
+    get() = sp.getFloat("dip", 0f).toDouble()
+    set(v) = sp.edit { putFloat("dip", v.toFloat()) }
+  var twilight: Double
+    get() = sp.getFloat("twilight", 0f).toDouble()
+    set(v) = sp.edit { putFloat("twilight", v.toFloat()) }
+
   /** Off: no adhan notification; the schedule still shows. */
   var adhanOn: Boolean
     get() = sp.getBoolean("adhanOn", true)

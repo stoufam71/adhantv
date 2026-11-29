@@ -45,7 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import id.adzantv.phone.CityRow
-import id.adzantv.phone.Notifier.titleCase
+import id.adzantv.phone.titleCase
 import id.adzantv.time.Prayer
 import id.adzantv.time.PrayerClock
 import id.adzantv.time.PrayerTimes

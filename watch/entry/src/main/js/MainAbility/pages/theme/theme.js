@@ -1,17 +1,11 @@
 import router from '@system.router';
 import palettes from '../../common/palettes.js';
 import settings from '../../common/settings.js';
-import screen from '../../common/screen.js';
 
 export default {
-  data: { s: { w: 466, h: 466, row: 320 }, top: 44, p: {}, palettes: palettes },
+  data: { s: { w: 466, h: 466, row: 320, top: 44 }, p: {}, palettes: palettes },
   onInit() {
-    var self = this;
-    screen.get(function (s) {
-      self.s = s;
-      self.top = s.top;
-      settings.load(function (st) { self.p = st.palette; });
-    });
+    settings.boot(this, function () {});
   },
   pick(id) {
     settings.save('palette', id, function () {

@@ -40,4 +40,18 @@ class PhoneSchedulerTest {
     val plan = PhoneScheduler.plan(true, false, 5, setOf(Prayer.MAGHRIB), now) { day(day1) to day(day1.plusDays(1)) }
     assertEquals(Alarm(Prayer.DZUHUR, ms(11, 38), ms(11, 38)), plan[PhoneScheduler.ADHAN_SLOT])
   }
+
+  @Test fun reminderDeliveredLateIsDropped() {
+    assertEquals(null, PhoneScheduler.alertFor("MAGHRIB", reminder = true, prayerAt = ms(17, 50), now = ms(17, 50)))
+    assertEquals(Prayer.MAGHRIB, PhoneScheduler.alertFor("MAGHRIB", reminder = true, prayerAt = ms(17, 50), now = ms(17, 46)))
+  }
+
+  @Test fun lateAdhanStillPosts() {
+    assertEquals(Prayer.MAGHRIB, PhoneScheduler.alertFor("MAGHRIB", reminder = false, prayerAt = ms(17, 50), now = ms(17, 52)))
+  }
+
+  @Test fun unknownOrMissingPrayerIsDropped() {
+    assertEquals(null, PhoneScheduler.alertFor("DHUHA", reminder = false, prayerAt = 0, now = 0))
+    assertEquals(null, PhoneScheduler.alertFor(null, reminder = false, prayerAt = 0, now = 0))
+  }
 }

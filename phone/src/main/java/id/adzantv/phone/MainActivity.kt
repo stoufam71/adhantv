@@ -207,11 +207,13 @@ class MainActivity : ComponentActivity() {
     prefs.cityName = c.name
     prefs.lat = c.lat
     prefs.lon = c.lon
+    prefs.dip = c.dip
+    prefs.twilight = c.twilight
     prefs.manual = true
     cityId.value = c.id
     cityName.value = c.name
     days.value = null
-    message.value = "Kota diubah ke ${Notifier.titleCase(c.name)}"
+    message.value = "Kota diubah ke ${titleCase(c.name)}"
     work { refresh() }
   }
 
