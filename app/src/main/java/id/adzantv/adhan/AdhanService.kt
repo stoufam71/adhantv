@@ -16,8 +16,8 @@ import id.adzantv.time.Prayer
 
 /**
  * The adhan as sound only, when no card can appear over another app (no "display over other apps" grant, as on a
- * Play install). The media session lets the TV's media controls stop it: the dashboard on Google TV, or a
- * play/pause key where the remote has one. Opening the app stops it too.
+ * Play install). Opening the app stops it. The media session also lets a play/pause key stop it, where the remote
+ * has one; the D-pad goes to the app in front, and the Chromecast with Google TV dashboard shows no control for it.
  */
 class AdhanService : Service() {
   private var player: AdhanPlayer? = null

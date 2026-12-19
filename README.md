@@ -5,7 +5,7 @@
 A Google TV app that plays the adhan at each prayer and shows today's prayer times, also as a screensaver where the TV allows it, using the official Kemenag (Bimas Islam) schedule for your kabupaten/kota. The Google TV home screen is not replaced.
 
 - **Screensaver:** the clock, Gregorian and Hijri dates, Subuh–Isya and a countdown to the next prayer.
-- **Adhan:** at each of the five prayers, a full-screen card appears over whatever is playing and the adhan plays. Press Back to stop it. The card needs *display over other apps*; without it the adhan plays as sound only, and opening Adzan TV or the TV's media controls stop it.
+- **Adhan:** at each of the five prayers, a full-screen card appears over whatever is playing and the adhan plays. Press Back to stop it. The card needs *display over other apps*; without it the adhan plays as sound only, and opening Adzan TV, or a play/pause key where the remote has one, stops it.
 - **Prayer reminder:** 1–10 minutes (default 5) before the prayers you choose (default all five), a silent card shows at the top right for 10 seconds, over whatever is playing. It runs separately from the adhan, so it works with *Adzan otomatis* off.
 - **Location:** the city is guessed from your internet IP on first run. You can change it in the app (search or *Deteksi ulang*), and a city you pick is never overwritten.
 - **Times:** the [myQuran API](https://api.myquran.com) (Kemenag data), cached per month. Without internet and without a cached schedule, the app calculates times on the TV with Kemenag parameters, marked *perkiraan*.

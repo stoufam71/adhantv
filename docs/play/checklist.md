@@ -49,5 +49,5 @@ Confirm each size in Play Console when uploading; Google changes these occasiona
 ## Release
 
 - [ ] Start with an internal testing track and install from Play on your own TV.
-- [ ] On that Play install, check: the adhan plays as sound with no grant; it stops from the Google TV dashboard and by opening the app; after allowing *Tampil di atas aplikasi lain*, the card appears over a video; the screensaver row opens the TV's settings or explains the adb route.
+- [ ] On that Play install, check: the adhan plays as sound with no grant; it stops by opening the app (and by a play/pause key, where the remote has one; the D-pad and the Chromecast with Google TV dashboard do not stop it); after allowing *Tampil di atas aplikasi lain*, the card appears over a video; the screensaver row opens the TV's settings or explains the adb route.
 - [ ] Promote to production.
