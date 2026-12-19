@@ -11,7 +11,6 @@ import id.adzantv.Adzan
 import id.adzantv.dream.AdzanDreamService
 import kotlin.concurrent.thread
 import id.adzantv.data.Prefs
-import id.adzantv.settings.SettingsActivity
 import id.adzantv.time.Prayer
 import id.adzantv.time.ReminderClock
 
@@ -41,8 +40,7 @@ class AlarmReceiver : BroadcastReceiver() {
             val dream = AdzanDreamService.current
             // ending a screensaver with no user input sends Google TV to sleep, killing any card;
             // so our own screensaver shows the call itself
-            val canShowCard = Grants.canDrawOverlays(ctx) || SettingsActivity.visible
-            when (Grants.adhanPath(screensaverRunning = dream != null, canShowCard = canShowCard)) {
+            when (Grants.adhanPath(screensaverRunning = dream != null, canShowCard = Grants.canShowCard(ctx))) {
               Grants.AdhanPath.SCREENSAVER -> dream?.showAdhan(prayer, at)
               Grants.AdhanPath.CARD -> runCatching {
                 ctx.startActivity(

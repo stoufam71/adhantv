@@ -1,6 +1,5 @@
 package id.adzantv.settings
 
-import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
@@ -115,7 +114,7 @@ class SettingsActivity : ComponentActivity() {
 
   override fun onResume() {
     super.onResume()
-    visible = true
+    Grants.appInFront = true
     // opening the app is the plain way to stop a sound-only adhan, for remotes without a play/pause key
     if (AdhanService.running) {
       AdhanService.stop(this)
@@ -128,7 +127,7 @@ class SettingsActivity : ComponentActivity() {
   }
 
   override fun onPause() {
-    visible = false
+    Grants.appInFront = false
     super.onPause()
   }
 
@@ -224,7 +223,7 @@ class SettingsActivity : ComponentActivity() {
     try {
       startActivity(Intent(Settings.ACTION_DREAM_SETTINGS))
       say("Pilih Adzan TV di daftar screensaver", ok = false)
-    } catch (e: ActivityNotFoundException) {
+    } catch (e: RuntimeException) { // ActivityNotFoundException, or SecurityException for a non-exported screen
       say("TV ini hanya bisa ganti screensaver lewat adb (lihat README)", ok = false)
     }
   }
@@ -233,7 +232,7 @@ class SettingsActivity : ComponentActivity() {
   private fun allowOverlay() {
     try {
       startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:$packageName".toUri()))
-    } catch (e: ActivityNotFoundException) {
+    } catch (e: RuntimeException) { // ActivityNotFoundException, or SecurityException for a non-exported screen
       say("Izinkan di Setelan TV › Aplikasi › Akses aplikasi khusus", ok = false)
     }
   }
@@ -301,11 +300,5 @@ class SettingsActivity : ComponentActivity() {
       AdhanScheduler.set(this, System.currentTimeMillis() + 5_000, next.prayer, AdhanScheduler.TEST_SLOT)
       runOnUiThread { say("Adzan tes akan berbunyi dalam 5 detik") }
     }
-  }
-
-  companion object {
-    /** While this screen is open, the adhan card may start without the overlay grant (the app is in front). */
-    @Volatile var visible = false
-      private set
   }
 }

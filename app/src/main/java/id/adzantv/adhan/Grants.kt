@@ -17,6 +17,11 @@ object Grants {
   /** "Display over other apps": the adhan card and the reminder card need it to appear over another app. */
   fun canDrawOverlays(ctx: Context) = Settings.canDrawOverlays(ctx)
 
+  /** Set by the settings screen while it is open: an app in front may start the card without the overlay grant. */
+  @Volatile var appInFront = false
+
+  fun canShowCard(ctx: Context) = canDrawOverlays(ctx) || appInFront
+
   enum class AdhanPath { SCREENSAVER, CARD, AUDIO }
 
   /**

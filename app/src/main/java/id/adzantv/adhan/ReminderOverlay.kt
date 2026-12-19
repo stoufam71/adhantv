@@ -4,7 +4,6 @@ import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Handler
 import android.os.Looper
-import android.provider.Settings
 import android.util.Log
 import android.view.Gravity
 import android.view.View
@@ -60,7 +59,7 @@ object ReminderOverlay {
   /** Shows the card; false when the "display over other apps" grant is missing or the window is refused. */
   fun show(context: Context, prayer: Prayer, prayerAt: Long, minutes: Int): Boolean {
     val ctx = context.applicationContext
-    if (!Settings.canDrawOverlays(ctx)) {
+    if (!Grants.canDrawOverlays(ctx)) {
       Log.w("AdzanTV", "reminder skipped: no \"display over other apps\" grant")
       return false
     }

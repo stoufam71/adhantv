@@ -50,6 +50,15 @@ kotlin {
   jvmToolchain(17)
 }
 
+// The unlicensed Makkah adhan must never reach a Play release; tools/fetch-adhan.sh keeps it in src/debug.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+  // a local, not a script property, so the configuration cache can store the check
+  val strayMakkah = project.layout.projectDirectory.dir("src/main/res/raw").asFileTree.matching { include("adhan_makkah.*") }
+  doFirst {
+    check(strayMakkah.isEmpty) { "src/main/res/raw/adhan_makkah.* would ship in the release; run tools/fetch-adhan.sh to move it to the debug build" }
+  }
+}
+
 dependencies {
   implementation(platform(libs.androidx.compose.bom))
   implementation(libs.androidx.core.ktx)
