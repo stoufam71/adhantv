@@ -61,7 +61,7 @@ object ReminderOverlay {
   fun show(context: Context, prayer: Prayer, prayerAt: Long, minutes: Int): Boolean {
     val ctx = context.applicationContext
     if (!Settings.canDrawOverlays(ctx)) {
-      Log.w("AdzanTV", "reminder skipped: no overlay permission (run tools/install.sh)")
+      Log.w("AdzanTV", "reminder skipped: no \"display over other apps\" grant")
       return false
     }
     hide()
