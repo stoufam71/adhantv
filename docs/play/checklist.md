@@ -8,7 +8,7 @@ Work top to bottom. Items marked **you** need your account, your TV or a decisio
 - [ ] **you** Check that the application ID `id.adzantv` is free: create the app in Play Console and upload a build. The ID is permanent once published. If it is taken, change `applicationId` in `app/build.gradle.kts` before going further.
 - [ ] **you** Create the upload key (command in `keystore.properties.example`), copy that file to `keystore.properties` and fill it in. Keep the `.jks` and its passwords backed up outside the repo; both are git-ignored.
 - [ ] **you** Opt in to Play App Signing when Play Console offers it; Google then holds the app signing key.
-- [ ] Build the bundle: `./gradlew bundleRelease`, which writes `app/build/outputs/bundle/release/app-release.aab`. It must not contain `adhan_makkah` (check with `unzip -l` on the `.aab`).
+- [ ] Build the bundle: `./gradlew bundleRelease`, which writes `app/build/outputs/bundle/release/app-release.aab`.
 - [ ] Bump `versionCode` in `app/build.gradle.kts` for every later upload.
 
 ## App content forms

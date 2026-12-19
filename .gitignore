@@ -8,10 +8,6 @@ captures/
 .kotlin/
 # device snapshots are per-household, never committed
 backups/
-# unlicensed adhan voice, fetched by tools/fetch-adhan.sh into the debug build only (never the Play release)
-app/src/debug/res/raw/adhan_makkah.mp3
-# its old location, before it moved out of the release build
-app/src/main/res/raw/adhan_makkah.mp3
 # Play upload key and its passwords
 keystore.properties
 *.jks
