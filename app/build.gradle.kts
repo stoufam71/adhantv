@@ -1,7 +1,15 @@
+import java.util.Properties
+
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
 }
+
+// Play upload key: keystore.properties (git-ignored, see keystore.properties.example) or ADZANTV_* environment
+// variables. With neither, release builds stay unsigned and debug builds are unaffected.
+val keystore = Properties().apply { rootProject.file("keystore.properties").takeIf { it.isFile }?.reader()?.use(::load) }
+fun signingValue(property: String, env: String): String? = keystore.getProperty(property) ?: System.getenv(env)
+val uploadStoreFile = signingValue("storeFile", "ADZANTV_STORE_FILE")
 
 android {
   namespace = "id.adzantv"
@@ -9,13 +17,24 @@ android {
   defaultConfig {
     applicationId = "id.adzantv"
     minSdk = 28
-    targetSdk = 35
+    targetSdk = 36
     versionCode = 1
     versionName = "1.0"
+  }
+  signingConfigs {
+    if (uploadStoreFile != null) {
+      create("release") {
+        storeFile = rootProject.file(uploadStoreFile)
+        storePassword = signingValue("storePassword", "ADZANTV_STORE_PASSWORD")
+        keyAlias = signingValue("keyAlias", "ADZANTV_KEY_ALIAS")
+        keyPassword = signingValue("keyPassword", "ADZANTV_KEY_PASSWORD")
+      }
+    }
   }
   buildTypes {
     release {
       isMinifyEnabled = false
+      signingConfig = signingConfigs.findByName("release")
     }
   }
   compileOptions {

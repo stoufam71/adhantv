@@ -42,8 +42,9 @@ class AdhanPlayer(private val ctx: Context, private val onDone: () -> Unit) {
   }
 
   /**
-   * The Makkah adhan when tools/fetch-adhan.sh has put it in res/raw (it is unlicensed, so never committed),
-   * else the bundled CC0 one. Looked up by name because the resource may not exist at build time.
+   * The Makkah adhan when tools/fetch-adhan.sh has put it in the debug build's res/raw (it is unlicensed, so never
+   * committed and never in the Play release), else the bundled CC0 one. Looked up by name because the resource
+   * may not exist at build time.
    */
   @SuppressLint("DiscouragedApi")
   private fun voice(): Int =
