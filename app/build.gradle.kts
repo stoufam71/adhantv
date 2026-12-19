@@ -19,7 +19,7 @@ android {
     minSdk = 28
     targetSdk = 36
     versionCode = 1
-    versionName = "1.0"
+    versionName = "1.0.0" // semantic version; also names the APK and AAB below
   }
   signingConfigs {
     if (uploadStoreFile != null) {
@@ -45,6 +45,9 @@ android {
     compose = true
   }
 }
+
+// adzantv-1.0.0-debug.apk, adzantv-1.0.0-release.aab
+base.archivesName = "adzantv-${android.defaultConfig.versionName}"
 
 kotlin {
   jvmToolchain(17)
