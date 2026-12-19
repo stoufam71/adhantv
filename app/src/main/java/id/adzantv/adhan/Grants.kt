@@ -20,12 +20,13 @@ object Grants {
   enum class AdhanPath { SCREENSAVER, CARD, AUDIO }
 
   /**
-   * Our running screensaver shows the call itself; otherwise the card needs the overlay grant, because a blocked
-   * background activity start is dropped without an error. Without it the adhan is sound only.
+   * Our running screensaver shows the call itself. Otherwise the card can only start over another app with the
+   * overlay grant (or while our own settings screen is open), because a blocked background activity start is
+   * dropped without an error. Without that the adhan is sound only.
    */
-  fun adhanPath(screensaverRunning: Boolean, canDrawOverlays: Boolean) = when {
+  fun adhanPath(screensaverRunning: Boolean, canShowCard: Boolean) = when {
     screensaverRunning -> AdhanPath.SCREENSAVER
-    canDrawOverlays -> AdhanPath.CARD
+    canShowCard -> AdhanPath.CARD
     else -> AdhanPath.AUDIO
   }
 }

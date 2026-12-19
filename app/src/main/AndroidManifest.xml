@@ -10,6 +10,9 @@
     <!-- exact adhan time: pre-granted on 31-32, USE_EXACT_ALARM is auto-granted on 33+ -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- the sound-only adhan when no card can show over another app -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <!-- lets the alarm start the adhan card from the background; granted by tools/install.sh -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- lets the screensaver switch in Settings choose the system screensaver; granted by tools/install.sh -->
@@ -50,6 +53,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+
+        <service
+            android:name=".adhan.AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <receiver android:name=".adhan.AlarmReceiver" android:exported="false" />
 

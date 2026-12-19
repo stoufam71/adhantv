@@ -3,15 +3,16 @@ package id.adzantv.settings
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.net.toUri
 import id.adzantv.Adzan
 import id.adzantv.adhan.AdhanScheduler
+import id.adzantv.adhan.AdhanService
 import id.adzantv.adhan.Grants
 import id.adzantv.adhan.ReminderOverlay
 import id.adzantv.data.City
@@ -114,10 +115,21 @@ class SettingsActivity : ComponentActivity() {
 
   override fun onResume() {
     super.onResume()
+    visible = true
+    // opening the app is the plain way to stop a sound-only adhan, for remotes without a play/pause key
+    if (AdhanService.running) {
+      AdhanService.stop(this)
+      say("Adzan dihentikan")
+    }
     // the screensaver can also be changed in the TV's own settings, and either grant can arrive while away
     dreamOn.value = isOurDream()
     canSetDream.value = Grants.canSetScreensaver(this)
     canOverlay.value = Grants.canDrawOverlays(this)
+  }
+
+  override fun onPause() {
+    visible = false
+    super.onPause()
   }
 
   /** [ok] false: a notice or a problem, shown without the success mark. */
@@ -220,7 +232,7 @@ class SettingsActivity : ComponentActivity() {
   /** The system page for "display over other apps", which the adhan and reminder cards need over another app. */
   private fun allowOverlay() {
     try {
-      startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+      startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:$packageName".toUri()))
     } catch (e: ActivityNotFoundException) {
       say("Izinkan di Setelan TV › Aplikasi › Akses aplikasi khusus", ok = false)
     }
@@ -289,5 +301,11 @@ class SettingsActivity : ComponentActivity() {
       AdhanScheduler.set(this, System.currentTimeMillis() + 5_000, next.prayer, AdhanScheduler.TEST_SLOT)
       runOnUiThread { say("Adzan tes akan berbunyi dalam 5 detik") }
     }
+  }
+
+  companion object {
+    /** While this screen is open, the adhan card may start without the overlay grant (the app is in front). */
+    @Volatile var visible = false
+      private set
   }
 }
