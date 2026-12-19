@@ -13,7 +13,7 @@ Work top to bottom. Items marked **you** need your account, your TV or a decisio
 
 ## App content forms
 
-- [ ] Privacy policy URL: **you** publish `docs/play/privacy-policy.md` at a public URL (GitHub Pages, GitLab Pages or any static host) after filling in its placeholders, then paste the URL.
+- [ ] Privacy policy URL: https://adhantv-28a70.web.app/privacy (Firebase Hosting, `hosting/privacy.html` generated from `docs/play/privacy-policy.md`; redeploy with `firebase deploy --only hosting`).
 - [ ] Ads: No.
 - [ ] App access: no login needed.
 - [ ] Content rating questionnaire (`data-safety.md`, last section).

@@ -1,7 +1,7 @@
 # Kebijakan Privasi Adzan TV / Adzan TV Privacy Policy
 
-Berlaku sejak / Effective: [tanggal rilis / release date]
-Pengembang / Developer: [nama pengembang / developer name] · Kontak / Contact: [email kontak / contact email]
+Berlaku sejak / Effective: 19 Desember 2026 / 19 December 2026
+Pengembang / Developer: stoufam · Kontak / Contact: ahmad.mustofa71@gmail.com
 
 ## Bahasa Indonesia
 

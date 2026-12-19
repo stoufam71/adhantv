@@ -3,6 +3,7 @@ import java.util.Properties
 plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
+  alias(libs.plugins.google.services) // reads app/google-services.json (Firebase project adhantv-28a70)
 }
 
 // Play upload key: keystore.properties (git-ignored, see keystore.properties.example) or ADZANTV_* environment
