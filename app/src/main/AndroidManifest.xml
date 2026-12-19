@@ -13,9 +13,9 @@
     <!-- the sound-only adhan when no card can show over another app -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-    <!-- lets the alarm start the adhan card from the background; granted by tools/install.sh -->
+    <!-- lets the alarm start the adhan card from the background; the user grants it from Settings, or tools/install.sh does -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <!-- lets the screensaver switch in Settings choose the system screensaver; granted by tools/install.sh -->
+    <!-- lets the screensaver switch in Settings choose the system screensaver; only adb can grant it (tools/install.sh) -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
 
     <application

@@ -2,10 +2,10 @@
 
 ![Adzan TV banner: crescent with sound bars over a mosque skyline](docs/screenshots/banner.png)
 
-A Google TV screensaver that shows today's prayer times and plays the adhan at each prayer, using the official Kemenag (Bimas Islam) schedule for your kabupaten/kota. The Google TV home screen is not replaced.
+A Google TV app that plays the adhan at each prayer and shows today's prayer times, also as a screensaver where the TV allows it, using the official Kemenag (Bimas Islam) schedule for your kabupaten/kota. The Google TV home screen is not replaced.
 
 - **Screensaver:** the clock, Gregorian and Hijri dates, Subuh–Isya and a countdown to the next prayer.
-- **Adhan:** at each of the five prayers, a full-screen card appears over whatever is playing and the adhan plays. Press Back to stop it.
+- **Adhan:** at each of the five prayers, a full-screen card appears over whatever is playing and the adhan plays. Press Back to stop it. The card needs *display over other apps*; without it the adhan plays as sound only, and opening Adzan TV or the TV's media controls stop it.
 - **Prayer reminder:** 1–10 minutes (default 5) before the prayers you choose (default all five), a silent card shows at the top right for 10 seconds, over whatever is playing. It runs separately from the adhan, so it works with *Adzan otomatis* off.
 - **Location:** the city is guessed from your internet IP on first run. You can change it in the app (search or *Deteksi ulang*), and a city you pick is never overwritten.
 - **Times:** the [myQuran API](https://api.myquran.com) (Kemenag data), cached per month. Without internet and without a cached schedule, the app calculates times on the TV with Kemenag parameters, marked *perkiraan*.
@@ -26,7 +26,16 @@ A Google TV screensaver that shows today's prayer times and plays the adhan at e
 | **Theme colours** | |
 | ![Theme colours](docs/screenshots/theme.png) | |
 
-## Install on the TV (wireless debugging)
+## Install from Google Play
+
+1. Install *Adzan TV* from Google Play on the TV and open it once. It detects your city and arms the first adhan.
+2. Select *Tampil di atas aplikasi lain* and allow it, so the adhan card and the reminder appear over what you are watching. Without it the adhan plays as sound only and no reminder card appears.
+3. Select *Screensaver Adzan TV*. If the TV opens a list of screensavers, pick Adzan TV there. Most Google TV devices (Android TV 12 and later) hide that list from other apps; then only the full install below can make Adzan TV the screensaver.
+
+## Full install over adb (all features)
+
+This sets the screensaver and both permissions without touching the TV's menus, including on Google TV devices that hide the screensaver list.
+
 
 1. On the TV, go to Settings › System › About, then press OK on *Android TV OS build* 7 times. Then go to Settings › System › Developer options › **Wireless debugging** › on, and choose *Pair device with pairing code*.
 2. On this computer:
@@ -64,7 +73,7 @@ In the app, *Tes adzan (1 menit)* fires the adhan one minute later, so you can c
 ## Credits
 
 - Adhan recording: "Athan Makkah" from [abodehq/Athan-MP3](https://github.com/abodehq/Athan-MP3), the Makkah voice in Afnon.
-  That repo states no licence, so `tools/fetch-adhan.sh` downloads it and it is git-ignored, as Afnon does; run the script before building.
+  That repo states no licence, so `tools/fetch-adhan.sh` downloads it into the debug build only and it is git-ignored, as Afnon does; run the script before building. The Google Play release never contains it.
   Without it the app plays the bundled [*Beautiful adhan.ogg*](https://commons.wikimedia.org/wiki/File:Beautiful_adhan.ogg) by Adam-synagda, Wikimedia Commons, **CC0**.
 - Arabic type: [Amiri](https://github.com/aliftype/amiri) by Khaled Hosny, SIL Open Font License 1.1 (`licenses/Amiri-OFL.txt`).
 - Prayer times: Kemenag RI (Bimas Islam) via [myQuran API](https://api.myquran.com). Offline calculation: [adhan-java](https://github.com/batoulapps/adhan-java).
