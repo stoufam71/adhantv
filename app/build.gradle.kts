@@ -4,6 +4,7 @@ plugins {
   alias(libs.plugins.android.application)
   alias(libs.plugins.compose.compiler)
   alias(libs.plugins.google.services) // reads app/google-services.json (Firebase project adhantv-28a70)
+  alias(libs.plugins.firebase.crashlytics)
 }
 
 // Play upload key: keystore.properties (git-ignored, see keystore.properties.example) or ADZANTV_* environment
@@ -64,6 +65,9 @@ dependencies {
   implementation(libs.androidx.compose.foundation)
   implementation(libs.androidx.compose.material3)
   implementation(libs.adhan)
+  implementation(platform(libs.firebase.bom))
+  implementation(libs.firebase.analytics)
+  implementation(libs.firebase.crashlytics)
 
   testImplementation(libs.junit)
   testImplementation(libs.org.json)

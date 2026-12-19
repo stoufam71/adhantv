@@ -10,6 +10,8 @@ kotlin = "2.3.20"
 adhan = "1.2.1"
 orgJson = "20250517"
 googleServices = "4.4.4"
+firebaseBom = "35.3.0"
+firebaseCrashlytics = "3.0.8"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
@@ -22,6 +24,9 @@ androidx-compose-foundation = { group = "androidx.compose.foundation", name = "f
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
 adhan = { module = "com.batoulapps.adhan:adhan", version.ref = "adhan" }
 junit = { module = "junit:junit", version.ref = "junit" }
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
 # Android's org.json is a stub in local unit tests; the real one runs them
 org-json = { module = "org.json:json", version.ref = "orgJson" }
 
@@ -29,3 +34,4 @@ org-json = { module = "org.json:json", version.ref = "orgJson" }
 android-application = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlytics" }

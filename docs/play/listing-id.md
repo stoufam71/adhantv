@@ -30,4 +30,4 @@ SCREENSAVER
 Adzan TV juga berisi screensaver dengan jam, tanggal Masehi dan Hijriah, jadwal hari ini, dan hitung mundur ke shalat berikutnya. Penting: sebagian besar perangkat Google TV (Android TV 12 ke atas) tidak mengizinkan memilih screensaver dari aplikasi lain lewat menu. Di perangkat seperti itu screensaver hanya bisa dipasang lewat adb; panduannya ada di halaman proyek. Adzan dan pengingat tetap berjalan tanpa screensaver.
 
 DIBUAT UNTUK TV
-Huruf besar, kontras tinggi, dan bisa dipakai sepenuhnya dengan remote. Tanpa iklan, tanpa akun, tanpa pelacakan.
+Huruf besar, kontras tinggi, dan bisa dipakai sepenuhnya dengan remote. Tanpa iklan, tanpa akun.

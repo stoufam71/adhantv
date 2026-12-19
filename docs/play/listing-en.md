@@ -30,6 +30,6 @@ SCREENSAVER
 Adzan TV also includes a screensaver with the clock, Gregorian and Hijri dates, today's times and a countdown to the next prayer. Important: most Google TV devices (Android TV 12 and later) do not let you choose another app's screensaver from the menus. On those devices the screensaver can only be set over adb; the project page explains how. The adhan and reminders work without the screensaver.
 
 MADE FOR TV
-Large type, high contrast, and fully usable with the remote. No ads, no account, no tracking.
+Large type, high contrast, and fully usable with the remote. No ads, no account.
 
 The app's screens are in Indonesian.
