@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.net.toUri
@@ -62,6 +63,7 @@ class SettingsActivity : ComponentActivity() {
   private val resolver by lazy { LocationResolver(prefs, cities = { loaded }) }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    enableEdgeToEdge()
     super.onCreate(savedInstanceState)
     city.value = prefs.cityName
     palette.value = paletteOf(prefs.palette)

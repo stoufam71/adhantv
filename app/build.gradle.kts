@@ -20,8 +20,8 @@ android {
     applicationId = "id.adzantv"
     minSdk = 28
     targetSdk = 36
-    versionCode = 2
-    versionName = "1.0.1" // semantic version; also names the APK and AAB below
+    versionCode = 3
+    versionName = "1.0.2" // semantic version; also names the APK and AAB below
   }
   signingConfigs {
     if (uploadStoreFile != null) {
@@ -35,7 +35,10 @@ android {
   }
   buildTypes {
     release {
-      isMinifyEnabled = false
+      // R8 shrinks and obfuscates; Play reads the mapping from the AAB, the Crashlytics plugin uploads it to Firebase
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
       signingConfig = signingConfigs.findByName("release")
     }
   }
@@ -68,6 +71,8 @@ dependencies {
   implementation(platform(libs.firebase.bom))
   implementation(libs.firebase.analytics)
   implementation(libs.firebase.crashlytics)
+  // Firebase Analytics pulls fragment 1.1.0 through play-services-basement, which Play flags as outdated
+  implementation(libs.androidx.fragment)
 
   testImplementation(libs.junit)
   testImplementation(libs.org.json)
