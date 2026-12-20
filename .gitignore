@@ -8,5 +8,10 @@ captures/
 .kotlin/
 # device snapshots are per-household, never committed
 backups/
-# unlicensed adhan voice, fetched by tools/fetch-adhan.sh
-app/src/main/res/raw/adhan_makkah.mp3
+# Play upload key and its passwords
+keystore.properties
+*.jks
+*.keystore
+# Firebase config holds an API key; download with: firebase apps:sdkconfig ANDROID --project adhantv-28a70 -o app/google-services.json
+app/google-services.json
+.firebase/

@@ -2,6 +2,8 @@ package id.adzantv.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,6 +61,8 @@ internal class SettingsState(
   val focusSearch: Boolean,
   val palette: Palette,
   val dreamOn: Boolean,
+  val canSetDream: Boolean, // the adb grant for the screensaver switch
+  val canOverlay: Boolean, // "display over other apps"
   val adhanOn: Boolean,
   val reminderOn: Boolean,
   val reminderMinutes: Int,
@@ -73,6 +77,7 @@ internal class SettingsActions(
   val testAdhan: () -> Unit,
   val pickPalette: (Palette) -> Unit,
   val toggleDream: () -> Unit,
+  val allowOverlay: () -> Unit,
   val toggleAdhan: () -> Unit,
   val toggleReminder: () -> Unit,
   val setReminderMinutes: (Int) -> Unit,
@@ -113,7 +118,11 @@ internal fun SettingsScreens(s: SettingsState, a: SettingsActions) {
 private fun Home(s: SettingsState, a: SettingsActions, rows: Map<Sub, FocusRequester>, onOpen: (Sub) -> Unit) {
   Sidebar(s.today, s.city)
   Box(Modifier.offset(592.dp, 56.dp).size(2.dp, 968.dp).background(C.Edge))
-  Column(Modifier.offset(656.dp, 72.dp).width(1168.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+  // six rows fill the column; a seventh (the overlay grant) scrolls into view as the D-pad reaches it
+  Column(
+    Modifier.offset(656.dp, 72.dp).width(1168.dp).height(756.dp).verticalScroll(rememberScrollState()),
+    verticalArrangement = Arrangement.spacedBy(12.dp),
+  ) {
     val offline = s.cities?.isEmpty() == true
     SettingRow(
       PIN,
@@ -129,6 +138,16 @@ private fun Home(s: SettingsState, a: SettingsActions, rows: Map<Sub, FocusReque
       hint = if (s.adhanOn) "Berbunyi di setiap waktu shalat wajib" else "Tidak berbunyi. Jadwal tetap tampil",
       toggle = s.adhanOn,
     ) { a.toggleAdhan() }
+    // only until granted, so an adb install sees the same six rows as before
+    if (!s.canOverlay) {
+      SettingRow(
+        LAYERS,
+        "Tampil di atas aplikasi lain",
+        hint = "Agar kartu adzan dan pengingat muncul saat menonton",
+        value = "Belum diizinkan",
+        chevron = true,
+      ) { a.allowOverlay() }
+    }
     SettingRow(
       ALARM,
       "Pengingat",
@@ -141,8 +160,14 @@ private fun Home(s: SettingsState, a: SettingsActions, rows: Map<Sub, FocusReque
     SettingRow(
       MOON,
       "Screensaver Adzan TV",
-      hint = if (s.dreamOn) "Tampil saat TV diam" else "Memakai screensaver bawaan TV",
-      toggle = s.dreamOn,
+      hint = when {
+        s.canSetDream -> if (s.dreamOn) "Tampil saat TV diam" else "Memakai screensaver bawaan TV"
+        s.dreamOn -> "Tampil saat TV diam. Diatur di setelan TV"
+        else -> "Diatur di setelan TV"
+      },
+      toggle = s.dreamOn.takeIf { s.canSetDream },
+      value = if (s.canSetDream) null else if (s.dreamOn) "Nyala" else "Mati",
+      chevron = !s.canSetDream,
     ) { a.toggleDream() }
     SettingRow(
       PALETTE,

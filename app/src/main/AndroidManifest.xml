@@ -10,10 +10,17 @@
     <!-- exact adhan time: pre-granted on 31-32, USE_EXACT_ALARM is auto-granted on 33+ -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
-    <!-- lets the alarm start the adhan card from the background; granted by tools/install.sh -->
+    <!-- the sound-only adhan when no card can show over another app -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- lets the alarm start the adhan card from the background; the user grants it from Settings, or tools/install.sh does -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <!-- lets the screensaver switch in Settings choose the system screensaver; granted by tools/install.sh -->
+    <!-- lets the screensaver switch in Settings choose the system screensaver; only adb can grant it (tools/install.sh) -->
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <!-- Firebase Analytics without the advertising ID: no ads, so Play's advertising ID declaration stays "No" -->
+    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" tools:node="remove" />
 
     <application
         android:allowBackup="false"
@@ -23,6 +30,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.AdzanTV">
+        <meta-data android:name="google_analytics_adid_collection_enabled" android:value="false" />
         <activity
             android:name=".settings.SettingsActivity"
             android:exported="true">
@@ -50,6 +58,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </service>
+
+        <service
+            android:name=".adhan.AdhanService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
 
         <receiver android:name=".adhan.AlarmReceiver" android:exported="false" />
 

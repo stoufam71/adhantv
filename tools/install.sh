@@ -9,7 +9,7 @@ MODE="${2:-}"
 
 SNAP="$(latest_snapshot)"
 [[ -n "$SNAP" ]] || die "no snapshot for $SERIAL; run tools/backup.sh $DEV first"
-[[ -f "$APK" ]] || die "$APK missing; run ./gradlew assembleDebug first"
+[[ -f "$APK" ]] || die "no debug APK in app/build/outputs/apk/debug; run ./gradlew assembleDebug first"
 echo "Snapshot: $SNAP"
 
 # -r keeps app data on reinstall; never -d, and no other package is touched

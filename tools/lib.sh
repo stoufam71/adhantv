@@ -3,7 +3,6 @@ set -euo pipefail
 
 PKG="id.adzantv"
 DREAM="$PKG/.dream.AdzanDreamService"
-APK="app/build/outputs/apk/debug/app-debug.apk"
 
 # Every setting install.sh may change, as "namespace key".
 KEYS=(
@@ -17,6 +16,9 @@ KEYS=(
 )
 
 cd "$(dirname "$0")/.."
+
+# the newest debug build; its name carries the version, e.g. adzantv-1.0.0-debug.apk
+APK="$(ls -t app/build/outputs/apk/debug/adzantv-*-debug.apk 2>/dev/null | head -1 || true)"
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 

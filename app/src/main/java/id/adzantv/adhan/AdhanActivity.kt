@@ -5,6 +5,7 @@ import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import id.adzantv.data.Prefs
 import id.adzantv.time.Prayer
@@ -19,6 +20,7 @@ class AdhanActivity : ComponentActivity() {
   private val player by lazy { AdhanPlayer(this) { finish() } }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    enableEdgeToEdge()
     super.onCreate(savedInstanceState)
     window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
 

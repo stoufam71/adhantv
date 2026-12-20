@@ -1,14 +1,19 @@
 package id.adzantv.settings
 
 import android.content.ComponentName
+import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
+import androidx.core.net.toUri
 import id.adzantv.Adzan
 import id.adzantv.adhan.AdhanScheduler
+import id.adzantv.adhan.AdhanService
+import id.adzantv.adhan.Grants
 import id.adzantv.adhan.ReminderOverlay
 import id.adzantv.data.City
 import id.adzantv.data.LocationResolver
@@ -45,6 +50,8 @@ class SettingsActivity : ComponentActivity() {
   private val focusSearch = mutableStateOf(false)
   private val palette = mutableStateOf(Palettes[0])
   private val dreamOn = mutableStateOf(false)
+  private val canSetDream = mutableStateOf(false)
+  private val canOverlay = mutableStateOf(false)
   private val adhanOn = mutableStateOf(true)
   private val reminderOn = mutableStateOf(true)
   private val reminderMinutes = mutableStateOf(5)
@@ -56,6 +63,7 @@ class SettingsActivity : ComponentActivity() {
   private val resolver by lazy { LocationResolver(prefs, cities = { loaded }) }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    enableEdgeToEdge()
     super.onCreate(savedInstanceState)
     city.value = prefs.cityName
     palette.value = paletteOf(prefs.palette)
@@ -70,6 +78,7 @@ class SettingsActivity : ComponentActivity() {
       testAdhan = ::testAdhan,
       pickPalette = ::choosePalette,
       toggleDream = ::toggleDream,
+      allowOverlay = ::allowOverlay,
       toggleAdhan = ::toggleAdhan,
       toggleReminder = ::toggleReminder,
       setReminderMinutes = ::setReminderMinutes,
@@ -90,6 +99,8 @@ class SettingsActivity : ComponentActivity() {
               focusSearch = focusSearch.value,
               palette = palette.value,
               dreamOn = dreamOn.value,
+              canSetDream = canSetDream.value,
+              canOverlay = canOverlay.value,
               adhanOn = adhanOn.value,
               reminderOn = reminderOn.value,
               reminderMinutes = reminderMinutes.value,
@@ -105,8 +116,21 @@ class SettingsActivity : ComponentActivity() {
 
   override fun onResume() {
     super.onResume()
-    // the screensaver can also be changed in the TV's own settings
+    Grants.appInFront = true
+    // opening the app is the plain way to stop a sound-only adhan, for remotes without a play/pause key
+    if (AdhanService.running) {
+      AdhanService.stop(this)
+      say("Adzan dihentikan")
+    }
+    // the screensaver can also be changed in the TV's own settings, and either grant can arrive while away
     dreamOn.value = isOurDream()
+    canSetDream.value = Grants.canSetScreensaver(this)
+    canOverlay.value = Grants.canDrawOverlays(this)
+  }
+
+  override fun onPause() {
+    Grants.appInFront = false
+    super.onPause()
   }
 
   /** [ok] false: a notice or a problem, shown without the success mark. */
@@ -158,7 +182,7 @@ class SettingsActivity : ComponentActivity() {
       val next = PrayerClock.next(Adzan.day(this, now.toLocalDate()), Adzan.day(this, now.toLocalDate().plusDays(1)), now)
       runOnUiThread {
         val shown = ReminderOverlay.show(this, next.prayer, next.at.toInstant().toEpochMilli(), prefs.reminderMinutes)
-        if (shown) say("Contoh pengingat tampil 10 detik") else say("Izin belum diberikan: jalankan tools/install.sh sekali lagi", ok = false)
+        if (shown) say("Contoh pengingat tampil 10 detik") else say("Izinkan dulu \"Tampil di atas aplikasi lain\"", ok = false)
       }
     }
   }
@@ -171,8 +195,15 @@ class SettingsActivity : ComponentActivity() {
 
   private fun isOurDream() = Settings.Secure.getString(contentResolver, SCREENSAVER)?.contains(dream) == true
 
-  /** On: our screensaver. Off: the TV's own default (Google's Ambient on this TV), never none. */
+  /**
+   * With the adb grant: on is our screensaver, off is the TV's own default (Google's Ambient), never none.
+   * Without it the TV's own screensaver settings decide, where the TV offers them.
+   */
   private fun toggleDream() {
+    if (!Grants.canSetScreensaver(this)) {
+      openDreamSettings()
+      return
+    }
     val target = if (dreamOn.value) Settings.Secure.getString(contentResolver, "screensaver_default_component") else dream
     try {
       if (target.isNullOrEmpty()) {
@@ -183,7 +214,28 @@ class SettingsActivity : ComponentActivity() {
       dreamOn.value = isOurDream()
       say(if (dreamOn.value) "Screensaver Adzan TV aktif" else "Screensaver kembali ke bawaan TV. Adzan tetap berbunyi")
     } catch (e: SecurityException) {
-      say("Izin belum diberikan: jalankan tools/install.sh sekali lagi", ok = false)
+      // the adb grant was revoked since the check above
+      canSetDream.value = false
+      openDreamSettings()
+    }
+  }
+
+  /** Most Google TVs hide this screen from other apps; then adb is the only way to pick our screensaver. */
+  private fun openDreamSettings() {
+    try {
+      startActivity(Intent(Settings.ACTION_DREAM_SETTINGS))
+      say("Pilih Adzan TV di daftar screensaver", ok = false)
+    } catch (e: RuntimeException) { // ActivityNotFoundException, or SecurityException for a non-exported screen
+      say("TV ini hanya bisa ganti screensaver lewat adb (lihat README)", ok = false)
+    }
+  }
+
+  /** The system page for "display over other apps", which the adhan and reminder cards need over another app. */
+  private fun allowOverlay() {
+    try {
+      startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, "package:$packageName".toUri()))
+    } catch (e: RuntimeException) { // ActivityNotFoundException, or SecurityException for a non-exported screen
+      say("Izinkan di Setelan TV › Aplikasi › Akses aplikasi khusus", ok = false)
     }
   }
 

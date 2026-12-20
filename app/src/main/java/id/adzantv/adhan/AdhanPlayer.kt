@@ -1,6 +1,5 @@
 package id.adzantv.adhan
 
-import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
@@ -41,13 +40,8 @@ class AdhanPlayer(private val ctx: Context, private val onDone: () -> Unit) {
     p.start()
   }
 
-  /**
-   * The Makkah adhan when tools/fetch-adhan.sh has put it in res/raw (it is unlicensed, so never committed),
-   * else the bundled CC0 one. Looked up by name because the resource may not exist at build time.
-   */
-  @SuppressLint("DiscouragedApi")
-  private fun voice(): Int =
-    ctx.resources.getIdentifier("adhan_makkah", "raw", ctx.packageName).takeIf { it != 0 } ?: R.raw.adhan
+  /** The Makkah adhan, used with permission (licenses/Athan-Makkah.md). */
+  private fun voice(): Int = R.raw.adhan_makkah
 
   /** Milliseconds played and total, for the card's progress line; null without sound. Main thread. */
   fun progress(): Pair<Int, Int>? = player?.let { p -> runCatching { p.currentPosition to p.duration }.getOrNull() }

@@ -147,6 +147,7 @@ internal const val TARGET = "M6 14a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M14 2v6 M14 20v
 internal const val BELL = "M5 21h18l-2.5-3.5v-6.5a6.5 6.5 0 0 0-13 0v6.5z M11.5 24.5a2.5 2.5 0 0 0 5 0"
 internal const val ALARM = "M5 15a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M14 10v5l3.5 2 M4 7l3.5-3.5 M24 7l-3.5-3.5"
 internal const val PLAY = "M9 5l14 9-14 9z"
+internal const val LAYERS = "M3 10h15v14H3z M10 6V4h15v14h-3"
 internal const val MOON = "M23 17.5A10.5 10.5 0 1 1 10.5 5a8.5 8.5 0 0 0 12.5 12.5z"
 internal const val PALETTE = "M3 14a11 11 0 1 0 22 0a11 11 0 1 0-22 0 M14 3v22 M14 8h6 M14 14h10 M14 20h6"
 internal const val SEARCH = "M4 12a8 8 0 1 0 16 0a8 8 0 1 0-16 0 M18 18l7 7"
