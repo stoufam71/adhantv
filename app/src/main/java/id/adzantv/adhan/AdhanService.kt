@@ -3,6 +3,7 @@ package id.adzantv.adhan
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.app.PendingIntent
 import android.app.Service
 import android.content.Context
 import android.content.Intent
@@ -12,12 +13,14 @@ import android.media.session.MediaSession
 import android.media.session.PlaybackState
 import androidx.core.app.ServiceCompat
 import id.adzantv.R
+import id.adzantv.settings.SettingsActivity
 import id.adzantv.time.Prayer
 
 /**
  * The adhan as sound only, when no card can appear over another app (no "display over other apps" grant, as on a
  * Play install). Opening the app stops it. The media session also lets a play/pause key stop it, where the remote
  * has one; the D-pad goes to the app in front, and the Chromecast with Google TV dashboard shows no control for it.
+ * Choosing the system media control, or the notification, opens the app, which stops the adhan (TV-PA).
  */
 class AdhanService : Service() {
   private var player: AdhanPlayer? = null
@@ -29,6 +32,7 @@ class AdhanService : Service() {
       ?.let { runCatching { Prayer.valueOf(it).label }.getOrNull() }
       ?.let { "Adzan $it" } ?: "Adzan"
     val s = MediaSession(this, "AdzanTV").apply {
+      setSessionActivity(openApp())
       setCallback(
         object : MediaSession.Callback() {
           override fun onPause() = stopSelf()
@@ -60,9 +64,18 @@ class AdhanService : Service() {
       .setContentTitle(title)
       .setContentText("Buka Adzan TV untuk menghentikan")
       .setStyle(Notification.MediaStyle().setMediaSession(s.sessionToken))
+      .setContentIntent(openApp())
       .setOngoing(true)
       .build()
   }
+
+  /** Settings stops the sound-only adhan in onResume, so opening it is the stop screen the system controls lead to. */
+  private fun openApp(): PendingIntent = PendingIntent.getActivity(
+    this,
+    0,
+    Intent(this, SettingsActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+    PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+  )
 
   override fun onDestroy() {
     player?.stop()
